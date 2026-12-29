@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#141212">
+  <title>Pastelaria da Lili | Aririú — Cardápio Digital</title>
+  <meta name="description" content="Cardápio digital e pedidos no WhatsApp da Pastelaria da Lili | Aririú. O melhor pastel da região, fritos na hora no Bairro Aririú.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CAPA / HERO -->
+    <header class="hero" id="topo">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="status-row">
+          <div class="status-pill" id="status-pill" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-badge-text">Verificando horário...</span>
+          </div>
+          <span class="status-note" id="status-note-text"></span>
+        </div>
+
+        <div class="logo-wrap" id="logo-wrap">
+          <img
+            id="brand-logo"
+            class="brand-logo"
+            alt="Logo Pastelaria da Lili | Aririú"
+            hidden
+          >
+          <div class="logo-fallback" id="logo-fallback" aria-label="Pastelaria da Lili | Aririú">
+            <svg viewBox="0 0 120 120" class="logo-fallback-svg" role="img" aria-label="Emblema Pastelaria da Lili">
+              <circle cx="60" cy="60" r="57" fill="#141212" stroke="#FFD21E" stroke-width="4" />
+              <circle cx="60" cy="60" r="46" fill="#D61F26" stroke="#FFD21E" stroke-width="2" />
+              <!-- Pastel estilizado -->
+              <path d="M37 47 C37 32, 83 32, 83 47 L86 53 C86 57, 82 60, 77 60 L43 60 C38 60, 34 57, 34 53 Z" fill="#FFD21E" stroke="#141212" stroke-width="3" stroke-linejoin="round" />
+              <path d="M40 49 L80 49" stroke="#C97E00" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" />
+              <text x="60" y="76" text-anchor="middle" fill="#FFD21E" font-family="Outfit, sans-serif" font-weight="900" font-size="11.2" letter-spacing="0.4">PASTELARIA</text>
+              <text x="60" y="91" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-weight="800" font-size="12" letter-spacing="0.5">DA LILI</text>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="store-name">Pastelaria da Lili | Aririú</h1>
+        <p class="store-slogan">O MELHOR PASTEL DA REGIÃO</p>
+
+        <div class="hero-meta-grid">
+          <div class="meta-chip">
+            <span class="meta-icon" aria-hidden="true">📍</span>
+            <span>Bairro Aririú</span>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-icon" aria-hidden="true">🕒</span>
+            <span>18:00 às 23:59 • Sexta a quarta</span>
+          </div>
+          <div class="meta-chip meta-chip-closed">
+            <span class="meta-icon" aria-hidden="true">🚫</span>
+            <span>Fechado às quintas-feiras</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#cardapio" class="btn btn-primary-hero" id="btn-ver-cardapio">
+            <span>Ver cardápio</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a
+            href="https://instagram.com/pastelariadalilisc"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-instagram"
+          >
+            <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span>@pastelariadalilisc</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- AVISO QUANDO FECHADO -->
+    <div class="closed-alert" id="closed-alert" role="alert" hidden>
+      <span class="closed-alert-icon" aria-hidden="true">⏰</span>
+      <p class="closed-alert-text" id="closed-alert-text"></p>
+    </div>
+
+    <!-- NAVEGAÇÃO RÁPIDA DE CATEGORIAS -->
+    <nav class="category-nav" id="cardapio" aria-label="Categorias do cardápio">
+      <div class="category-nav-inner">
+        <a href="#salgados" class="cat-pill is-active" data-cat-link="salgados">
+          <span>Pastéis Salgados</span>
+        </a>
+        <a href="#doces" class="cat-pill" data-cat-link="doces">
+          <span>Pastéis Doces</span>
+        </a>
+        <a href="#bebidas" class="cat-pill" data-cat-link="bebidas">
+          <span>Bebidas</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL DO CARDÁPIO -->
+    <main class="menu-main">
+      <!-- PASTÉIS SALGADOS TRADICIONAIS -->
+      <section class="menu-section" id="salgados" aria-labelledby="heading-salgados">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">Fritos na hora</span>
+            <h2 class="section-title" id="heading-salgados">Pastéis Salgados Tradicionais</h2>
+          </div>
+          <div class="uniform-price-badge" aria-label="Todos por R$ 19,90">
+            <span class="price-badge-label">Todos por</span>
+            <strong class="price-badge-value">R$ 19,90</strong>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <label for="flavor-search" class="sr-only">Buscar sabor de pastel</label>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="flavor-search"
+              class="search-input"
+              placeholder="Buscar sabor (ex.: queijo, bacon)"
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="search-clear-btn"
+              aria-label="Limpar busca"
+              hidden
+            >✕</button>
+          </div>
+        </div>
+
+        <div class="menu-list" id="salgados-list"></div>
+        <p class="empty-search" id="empty-search" hidden>
+          Nenhum sabor encontrado com esse nome. Tente outro termo ou limpe a busca.
+        </p>
+      </section>
+
+      <!-- PASTÉIS DOCES -->
+      <section class="menu-section" id="doces" aria-labelledby="heading-doces">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" id="heading-doces">Pastéis Doces</h2>
+          </div>
+          <span class="coming-soon-pill">Em breve / a confirmar</span>
+        </div>
+        <div class="coming-soon-card">
+          <p class="coming-soon-title">Em breve / a confirmar</p>
+          <p class="coming-soon-desc">Os sabores e valores desta categoria ainda serão confirmados.</p>
+        </div>
+      </section>
+
+      <!-- BEBIDAS -->
+      <section class="menu-section" id="bebidas" aria-labelledby="heading-bebidas">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" id="heading-bebidas">Bebidas</h2>
+          </div>
+          <span class="coming-soon-pill">Em breve / a confirmar</span>
+        </div>
+        <div class="coming-soon-card">
+          <p class="coming-soon-title">Em breve / a confirmar</p>
+          <p class="coming-soon-desc">As opções e valores das bebidas ainda serão confirmados.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+      <p class="footer-brand">Pastelaria da Lili | Aririú</p>
+      <p class="footer-info">O MELHOR PASTEL DA REGIÃO • Bairro Aririú</p>
+      <p class="footer-info">18:00 às 23:59, de sexta a quarta-feira • Fechado às quintas-feiras</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/pastelariadalilisc" target="_blank" rel="noopener noreferrer">
+          Instagram @pastelariadalilisc
+        </a>
+        <span aria-hidden="true">•</span>
+        <a href="https://wa.me/5548984106074" target="_blank" rel="noopener noreferrer">
+          WhatsApp +55 48 98410-6074
+        </a>
+      </div>
+    </footer>
+
+    <!-- BARRA FIXA DO CARRINHO -->
+    <div class="floating-cart-wrap" id="floating-cart-wrap" hidden>
+      <button type="button" class="floating-cart-btn" id="open-cart-btn">
+        <span class="floating-cart-left">
+          <span class="floating-cart-count" id="floating-cart-count">0</span>
+          <span class="floating-cart-label" id="floating-cart-label">Ver pedido</span>
+        </span>
+        <span class="floating-cart-right">
+          <strong class="floating-cart-total" id="floating-cart-total">R$ 0,00</strong>
+          <span class="floating-cart-arrow" aria-hidden="true">→</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- MODAL / GAVETA DO CARRINHO E FINALIZAÇÃO -->
+    <div class="cart-backdrop" id="cart-backdrop" hidden>
+      <section
+        class="cart-sheet"
+        id="cart-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-dialog-title"
+      >
+        <div class="cart-sheet-header">
+          <div class="cart-title-wrap">
+            <h2 class="cart-sheet-title" id="cart-dialog-title">Seu pedido</h2>
+            <span class="cart-header-count" id="cart-header-count">0 itens</span>
+          </div>
+          <button
+            type="button"
+            class="cart-close-btn"
+            id="close-cart-btn"
+            aria-label="Fechar carrinho"
+          >✕</button>
+        </div>
+
+        <div class="cart-sheet-body" id="cart-sheet-body">
+          <!-- Aviso de loja fechada dentro do carrinho -->
+          <div class="cart-closed-banner" id="cart-closed-banner" hidden>
+            <span aria-hidden="true">⏰</span>
+            <p id="cart-closed-banner-text"></p>
+          </div>
+
+          <!-- Estado vazio -->
+          <div class="cart-empty-state" id="cart-empty-state" hidden>
+            <p class="cart-empty-title">Seu carrinho está vazio</p>
+            <p class="cart-empty-desc">Escolha seus sabores favoritos no cardápio para montar o pedido.</p>
+            <button type="button" class="btn btn-secondary-action" id="empty-continue-btn">
+              Voltar ao cardápio
+            </button>
+          </div>
+
+          <!-- Conteúdo quando há itens -->
+          <div id="cart-populated-content">
+            <div class="cart-items-list" id="cart-items-list"></div>
+
+            <div class="cart-secondary-actions">
+              <button type="button" class="btn btn-continue" id="continue-shopping-btn">
+                Continuar comprando
+              </button>
+              <button type="button" class="btn btn-clear-cart" id="request-clear-cart-btn">
+                Limpar carrinho
+              </button>
+            </div>
+
+            <!-- Confirmação de limpar carrinho -->
+            <div class="clear-confirm-box" id="clear-confirm-box" role="alertdialog" aria-labelledby="clear-confirm-msg" hidden>
+              <p class="clear-confirm-msg" id="clear-confirm-msg">
+                Tem certeza que deseja remover todos os pastéis do carrinho?
+              </p>
+              <div class="clear-confirm-actions">
+                <button type="button" class="btn btn-confirm-yes" id="confirm-clear-yes-btn">
+                  Sim, limpar
+                </button>
+                <button type="button" class="btn btn-confirm-no" id="confirm-clear-no-btn">
+                  Cancelar
+                </button>
+              </div>
+            </div>
+
+            <!-- Resumo de valores -->
+            <div class="order-totals-card">
+              <div class="total-row">
+                <span>Subtotal dos itens</span>
+                <strong id="summary-subtotal">R$ 0,00</strong>
+              </div>
+              <div class="total-row" id="summary-delivery-row">
+                <span>Entrega</span>
+                <span class="delivery-tag">a combinar</span>
+              </div>
+              <div class="total-row total-row-grand">
+                <span>Total</span>
+                <div class="grand-total-right">
+                  <strong id="summary-total">R$ 0,00</strong>
+                  <small id="summary-total-note">(+ entrega a combinar)</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulário de Finalização -->
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <h3 class="checkout-heading">Finalizar pedido</h3>
+
+              <!-- Nome -->
+              <div class="form-field" data-field="nome">
+                <label class="field-label" for="customer-name">
+                  Seu nome <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  name="nome"
+                  class="text-input"
+                  placeholder="Ex.: Maria Silva"
+                  autocomplete="name"
+                >
+                <p class="field-error" id="error-nome" role="alert" hidden></p>
+              </div>
+
+              <!-- Retirada ou Entrega -->
+              <div class="form-field" data-field="modo">
+                <span class="field-label">
+                  Retirada ou Entrega <span class="required-mark">*</span>
+                </span>
+                <div class="segmented-grid segmented-2" role="radiogroup" aria-label="Tipo de recebimento">
+                  <button
+                    type="button"
+                    class="choice-btn is-selected"
+                    data-modo="entrega"
+                    aria-pressed="true"
+                  >
+                    <span>🛵 Entrega</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="choice-btn"
+                    data-modo="retirada"
+                    aria-pressed="false"
+                  >
+                    <span>🏪 Retirada</span>
+                  </button>
+                </div>
+                <p class="field-error" id="error-modo" role="alert" hidden></p>
+              </div>
+
+              <!-- Campos de endereço (apenas entrega) -->
+              <div class="delivery-fields" id="delivery-fields">
+                <div class="delivery-info-pill">
+                  <span>🛵 Taxa de entrega: <strong>a combinar</strong> pelo WhatsApp</span>
+                </div>
+
+                <div class="form-field" data-field="endereco">
+                  <label class="field-label" for="customer-address">
+                    Endereço completo <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="customer-address"
+                    name="endereco"
+                    class="text-input"
+                    placeholder="Rua, número, complemento"
+                    autocomplete="street-address"
+                  >
+                  <p class="field-error" id="error-endereco" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field" data-field="bairro">
+                  <label class="field-label" for="customer-neighborhood">
+                    Bairro <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="customer-neighborhood"
+                    name="bairro"
+                    class="text-input"
+                    placeholder="Ex.: Bairro Aririú"
+                  >
+                  <p class="field-error" id="error-bairro" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="pickup-info-pill" id="pickup-info-pill" hidden>
+                <span>🏪 Retirada no local: <strong>Bairro Aririú</strong> (18:00 às 23:59)</span>
+              </div>
+
+              <!-- Forma de pagamento -->
+              <div class="form-field" data-field="pagamento">
+                <span class="field-label">
+                  Forma de pagamento <span class="required-mark">*</span>
+                </span>
+                <div class="segmented-grid segmented-3" role="radiogroup" aria-label="Forma de pagamento">
+                  <button
+                    type="button"
+                    class="choice-btn"
+                    data-pagamento="Pix"
+                    aria-pressed="false"
+                  >
+                    <span>Pix</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="choice-btn"
+                    data-pagamento="Cartão"
+                    aria-pressed="false"
+                  >
+                    <span>Cartão</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="choice-btn"
+                    data-pagamento="Dinheiro"
+                    aria-pressed="false"
+                  >
+                    <span>Dinheiro</span>
+                  </button>
+                </div>
+                <p class="field-error" id="error-pagamento" role="alert" hidden></p>
+              </div>
+
+              <!-- Troco (apenas dinheiro) -->
+              <div class="form-field" id="troco-field" data-field="troco" hidden>
+                <label class="field-label" for="customer-change">
+                  Troco para quanto? <span class="optional-mark">(opcional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="customer-change"
+                  name="troco"
+                  class="text-input"
+                  inputmode="decimal"
+                  placeholder="Ex.: 50,00 ou 100,00"
+                >
+              </div>
+
+              <!-- Observação geral -->
+              <div class="form-field" data-field="observacao">
+                <label class="field-label" for="customer-notes">
+                  Observação geral <span class="optional-mark">(opcional)</span>
+                </label>
+                <textarea
+                  id="customer-notes"
+                  name="observacao"
+                  class="text-input text-area"
+                  rows="2"
+                  placeholder="Ex.: ponto de referência, campainha..."
+                ></textarea>
+              </div>
+
+              <!-- Alerta de erro geral -->
+              <div class="form-error-summary" id="form-error-summary" role="alert" hidden></div>
+
+              <!-- Link fallback caso bloqueador impeça window.open -->
+              <div class="whatsapp-ready-box" id="whatsapp-ready-box" hidden>
+                <p class="whatsapp-ready-text">Pedido pronto! Se o WhatsApp não abriu automaticamente, toque abaixo:</p>
+                <a
+                  href="https://wa.me/5548984106074"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp-fallback"
+                  id="whatsapp-fallback-link"
+                >
+                  Abrir WhatsApp com meu pedido
+                </a>
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp-submit" id="submit-whatsapp-btn">
+                <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.41 1.31-1.95 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.07.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.16 1.41Z"/>
+                </svg>
+                <span>Enviar pedido no WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="./logic.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
